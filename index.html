@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08152e">
+<title>Chấm Thi Hội Long Hoa</title>
+<style>
+:root{--bg:#071326;--panel:#101f3d;--panel2:#14284b;--gold:#f5c96a;--gold2:#ffe7a8;--text:#eef4ff;--muted:#a9b8d3;--line:#294064;--green:#45d6a0;--red:#ff7585}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 15% 0%,#1d3762 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#34285b 0,transparent 32%),var(--bg);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px}.login-card{width:min(460px,100%);padding:36px;border:1px solid #49628c;border-radius:24px;background:linear-gradient(145deg,#172b50,#0c1932);box-shadow:0 25px 80px #0008;text-align:center}
+.logo{width:76px;height:76px;border-radius:22px;margin:0 auto 16px;display:grid;place-items:center;font-size:38px;background:linear-gradient(145deg,#ffe7a8,#c28b2e);color:#18233b;box-shadow:0 8px 30px #e4b34b55}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(25px,4vw,38px);margin-bottom:8px}h2{font-size:22px}.sub{color:var(--muted);line-height:1.6}.field{display:flex;flex-direction:column;gap:7px;text-align:left;margin:15px 0}.field label{font-size:13px;color:#c8d5eb;font-weight:650}.field input,.field select,.field textarea,.search{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#09172e;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f5c96a22}
+.btn{border:0;border-radius:11px;padding:12px 17px;font-weight:750;transition:.2s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}.primary{background:linear-gradient(135deg,#ffe5a0,#d69b35);color:#1b2942}.secondary{background:#20385e;color:#eaf1ff;border:1px solid #3b5680}.danger{background:#54283a;color:#ffdce1;border:1px solid #814455}.full{width:100%}.error{color:#ff9eaa;font-size:13px;min-height:18px;margin:8px 0}
+.app{max-width:1600px;margin:auto;padding:20px clamp(14px,3vw,42px) 50px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0 22px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.brand .logo{width:52px;height:52px;margin:0;border-radius:15px;font-size:27px}.brand h1{font-size:clamp(20px,3vw,29px);margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px;letter-spacing:1.2px;text-transform:uppercase}.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;margin-top:22px}.sidebar,.panel,.stat{background:linear-gradient(145deg,#122344ee,#0d1b35ee);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #0002}.sidebar{padding:15px;height:max-content;position:sticky;top:16px}.nav-title{font-size:11px;color:#8296b8;letter-spacing:1.5px;padding:8px 10px}.nav-btn{width:100%;border:0;background:transparent;color:#cbd8ee;padding:12px;border-radius:10px;text-align:left;margin:2px 0;font-weight:650}.nav-btn.active,.nav-btn:hover{background:#233b62;color:var(--gold2)}.content{min-width:0}.page{display:none}.page.active{display:block}.page-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:3px 0 18px}.page-head p{color:var(--muted);margin:5px 0 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat{padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:30px;margin-top:8px;color:var(--gold2)}.panel{padding:20px;margin-bottom:18px}.panel h2{margin-bottom:16px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.span2{grid-column:span 2}.criteria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.criteria .field{margin:6px 0}.total{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px;border-radius:12px;background:#0a1931;border:1px solid #3c5278;margin:12px 0 16px}.total strong{font-size:28px;color:var(--gold)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid #263c60;font-size:13px}th{color:#b7c7e2;font-size:11px;text-transform:uppercase;letter-spacing:.7px}td{color:#e7efff}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#254b4a;color:#8ff0c7;font-size:11px;font-weight:750}.muted{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.toolbar .search{max-width:360px}.toolbar select{max-width:220px}.empty{text-align:center;padding:35px;color:var(--muted)}.country-count{color:var(--gold);font-weight:750}.notice{font-size:12px;color:#91a6c8;line-height:1.6}.footer{text-align:center;color:#8295b5;font-size:12px;padding:20px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:5px}.nav-title{display:none}.nav-btn{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.app{padding:12px}.panel{padding:15px}.form-grid,.criteria{grid-template-columns:1fr}.span2{grid-column:auto}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.topbar{align-items:flex-start}.top-actions{width:100%}.top-actions button{flex:1}}
+
+.nav-btn{white-space:normal}
+@media(min-width:1200px){.app{max-width:1800px}.layout{grid-template-columns:265px minmax(0,1fr);gap:26px}.panel{padding:24px}.stat{padding:22px}}
+@media print{body{background:#fff;color:#111}.sidebar,.top-actions,.footer,.btn,.toolbar{display:none!important}.app{max-width:none;padding:0}.layout{display:block}.panel,.stat{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none;break-inside:avoid}.page{display:none!important}#reports{display:block!important}.muted,.page-head p,.stat small{color:#444!important}}
+
+.judge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.judge-card{padding:19px;border:1px solid #385178;border-radius:15px;background:linear-gradient(145deg,#172d50,#0b1931);min-height:150px}
+.judge-number{font-size:12px;color:var(--gold);letter-spacing:1px;font-weight:800}
+.judge-name{font-size:18px;font-weight:800;margin:10px 0 8px;color:#fff}
+.judge-role{font-size:13px;line-height:1.6;color:#c2d0e8}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <div class="logo">👑</div>
+  <h1>HỘI LONG HOA</h1>
+  <p class="sub">Hệ thống quản lý và chấm thi<br><b style="color:var(--gold2)">Giao diện Ultra HD</b></p>
+  <div class="field"><label for="accessKey">MÃ KEY ĐĂNG NHẬP</label><input id="accessKey" type="password" placeholder="Nhập key truy cập" autocomplete="current-password"></div>
+  <button class="btn primary full" id="loginBtn">ĐĂNG NHẬP HỆ THỐNG</button>
+  <div id="loginError" class="error"></div>
+  <p class="notice">Bản mẫu chạy trực tiếp trên trình duyệt. Dữ liệu được lưu trên thiết bị hiện tại.</p>
+ </div>
+</section>
+<main id="mainApp" class="app hidden">
+ <header class="topbar">
+  <div class="brand"><div class="logo">👑</div><div><h1>CHẤM THI HỘI LONG HOA</h1><p>Hệ thống quản lý kết quả • Ultra HD</p></div></div>
+  <div class="top-actions"><button class="btn secondary" id="exportBtn">⇩ Xuất CSV</button><button class="btn secondary" id="logoutBtn">Đăng xuất</button></div>
+ </header>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="nav-title">MENU CHÍNH</div>
+   <button type="button" class="nav-btn active" data-page="dashboard">⌂　Tổng quan</button>
+   <button type="button" class="nav-btn" data-page="entry">✎　Chấm thi mới</button>
+   <button type="button" class="nav-btn" data-page="results">▤　Danh sách kết quả</button>
+   <button type="button" class="nav-btn" data-page="countries">◎　Quốc gia & địa chỉ</button>
+   <button type="button" class="nav-btn" data-page="excluded">⊖　Loại bỏ quốc gia</button>
+   <button type="button" class="nav-btn" data-page="penalties">⚡　Hình Phạt</button>
+   <button type="button" class="nav-btn" data-page="leaderboard">🏆　Bảng xếp hạng</button>
+   <button type="button" class="nav-btn" data-page="reports">📊　Báo cáo & thống kê</button>
+   <button type="button" class="nav-btn" data-page="appointments">👑　Phong Chức và phép</button>
+   <button type="button" class="nav-btn" data-page="royalSpeech">📜　Lời Nói Vàng Ngọc Của Ngọc Đế</button>
+   <button type="button" class="nav-btn" data-page="backup">💾　Sao lưu dữ liệu</button>
+   <button type="button" class="nav-btn" data-page="judges">👥　Người chấm thi</button>
+  </aside>
+  <section class="content">
+   <div id="dashboard" class="page active">
+    <div class="page-head"><div><h2>Tổng quan hệ thống</h2><p>Theo dõi số lượng bài thi và kết quả chấm.</p></div></div>
+    <div class="stats">
+     <div class="stat"><small>Tổng bài thi</small><strong id="statTotal">0</strong></div>
+     <div class="stat"><small>Điểm trung bình</small><strong id="statAvg">0</strong></div>
+     <div class="stat"><small>Đạt từ 5000 điểm</small><strong id="statPass">0</strong></div>
+     <div class="stat"><small>Quốc gia / vùng lãnh thổ</small><strong>256</strong></div>
+    </div>
+    <div class="panel"><h2>Kết quả mới cập nhật</h2><div id="recentTable"></div></div>
+   </div>
+   <div id="entry" class="page">
+    <div class="page-head"><div><h2>Phiếu chấm thi Hội Long Hoa</h2><p>Nhập thông tin thí sinh và điểm từng tiêu chí.</p></div></div>
+    <form id="scoreForm" class="panel">
+     <input type="hidden" id="editId">
+     <h2>01. Thông tin thí sinh</h2>
+     <div class="form-grid">
+      <div class="field"><label>Họ và tên *</label><input id="fullName" required placeholder="Nhập họ và tên"></div>
+      <div class="field"><label>Ấp / khu phố</label><input id="hamlet" placeholder="Tên ấp hoặc khu phố"></div>
+      <div class="field"><label>Xã / phường</label><input id="commune" placeholder="Tên xã hoặc phường"></div>
+      <div class="field"><label>Tỉnh / thành phố</label><input id="province" placeholder="Tỉnh hoặc thành phố"></div>
+      <div class="field span2"><label>Quốc gia / vùng lãnh thổ</label><select id="country"></select></div>
+     </div>
+     <h2 style="margin-top:18px">02. Bảng điểm đánh giá</h2>
+     <div class="criteria">
+      <div class="field"><label>Kiến thức (0–40)</label><input class="score" id="knowledge" type="number" min="0" max="40" value="0"></div>
+      <div class="field"><label>Thực hành (0–30)</label><input class="score" id="practice" type="number" min="0" max="30" value="0"></div>
+      <div class="field"><label>Thái độ (0–20)</label><input class="score" id="attitude" type="number" min="0" max="20" value="0"></div>
+      <div class="field"><label>Kỷ luật (0–10)</label><input class="score" id="discipline" type="number" min="0" max="10" value="0"></div>
+      <div class="field"><label>Công đức (điểm cộng không giới hạn)</label><input class="score" id="merit" type="number" min="0" step="any" value="0"></div>
+      <div class="field"><label>Phước đức (điểm cộng không giới hạn)</label><input class="score" id="blessing" type="number" min="0" step="any" value="0"></div>
+     </div>
+     <div class="field"><label>Nhận xét / ghi chú</label><textarea id="notes" rows="3" placeholder="Nhập nhận xét của người chấm..."></textarea></div>
+     <div class="total"><div><b>TỔNG ĐIỂM</b><div class="notice">Điểm cơ bản 100 + Công đức và Phước đức không giới hạn</div></div><strong id="totalScore">0 điểm</strong></div>
+     <div class="toolbar"><button class="btn primary" type="submit">Lưu kết quả chấm</button><button class="btn secondary" type="button" id="resetBtn">Làm mới biểu mẫu</button></div>
+     <p class="notice">Thang điểm cơ bản: Kiến thức 40, Thực hành 30, Thái độ 20, Kỷ luật 10. Công đức và Phước đức là điểm cộng không giới hạn; tổng điểm có thể vượt 100.</p>
+    </form>
+   </div>
+   <div id="results" class="page">
+    <div class="page-head"><div><h2>Danh sách kết quả</h2><p>Tìm kiếm, chỉnh sửa hoặc xóa phiếu chấm.</p></div></div>
+    <div class="panel">
+     <div class="toolbar"><input class="search" id="searchInput" placeholder="Tìm theo tên, ấp, xã, tỉnh..."><select class="search" id="filterCountry"><option value="">Tất cả quốc gia</option></select></div>
+     <div id="resultsTable"></div>
+    </div>
+   </div>
+   <div id="countries" class="page">
+    <div class="page-head"><div><h2>Quốc gia & địa chỉ</h2><p>Danh mục lựa chọn gồm 256 quốc gia và vùng lãnh thổ.</p></div><span class="country-count">256 mục</span></div>
+    <div class="panel"><input class="search" id="countrySearch" placeholder="Tìm quốc gia hoặc vùng lãnh thổ..."><div id="countryList" style="margin-top:14px"></div></div>
+   </div>
+   <div id="excluded" class="page">
+    <div class="page-head"><div><h2>Quản lý quốc gia bị loại bỏ</h2><p>Chọn quốc gia không đủ điều kiện Công đức / Phước đức để ẩn khỏi danh mục.</p></div></div>
+    <div class="panel">
+     <h2>Thêm quốc gia cần loại bỏ</h2>
+     <div class="form-grid">
+      <div class="field"><label>Chọn quốc gia</label><select id="excludeCountry"></select></div>
+      <div class="field"><label>Lý do loại bỏ</label><select id="excludeReason"><option>Không đủ Công đức</option><option>Không đủ Phước đức</option><option>Không đủ Công đức và Phước đức</option><option>Lý do khác</option></select></div>
+      <div class="field span2"><label>Ghi chú</label><input id="excludeNote" placeholder="Ghi chú hoặc điều kiện áp dụng"></div>
+     </div>
+     <button class="btn primary" id="addExclude">Loại bỏ khỏi danh mục</button>
+     <p class="notice" style="margin-top:12px">Quốc gia bị loại bỏ sẽ ẩn khỏi danh sách chọn và danh mục quốc gia. Dữ liệu bài thi đã lưu không bị xóa. Đây là danh mục quản lý, không phải bản đồ địa lý trực tuyến.</p>
+    </div>
+    <div class="panel"><h2>Danh sách quốc gia đã loại bỏ</h2><div id="excludedTable"></div></div>
+   </div>
+   <div id="penalties" class="page">
+    <div class="page-head"><div><h2>Hình Phạt</h2><p>Các hình thức cảnh báo mang tính biểu tượng trong thế giới Hội Long Hoa.</p></div></div>
+    <div class="panel">
+     <h2>Ghi nhận Hình Phạt</h2>
+     <div class="form-grid">
+      <div class="field"><label>Quốc gia / vùng lãnh thổ</label><select id="penaltyCountry"></select></div>
+      <div class="field"><label>Hình Phạt</label><select id="penaltyType">
+       <option>Mưa lớn</option><option>Gió mạnh</option><option>Lốc xoáy</option><option>Nạn lửa (biểu tượng)</option><option>Nạn nước / lũ lụt (biểu tượng)</option><option>Sấm sét từ trời (biểu tượng)</option>
+      </select></div>
+      <div class="field"><label>Lý do ghi nhận</label><select id="penaltyReason"><option>Chưa đủ Công đức</option><option>Chưa đủ Phước đức</option><option>Thiếu cả Công đức và Phước đức</option><option>Vi phạm nhiều quy tắc trong mô phỏng</option></select></div>
+      <div class="field"><label>Mức cảnh báo</label><select id="penaltyLevel"><option>Cảnh báo</option><option>Nghiêm trọng</option><option>Rất nghiêm trọng</option></select></div>
+      <div class="field span2"><label>Ghi chú</label><textarea id="penaltyNote" rows="2" placeholder="Nhập mô tả sự kiện trong mô phỏng..."></textarea></div>
+     </div>
+     <div class="toolbar"><button class="btn primary" id="addPenalty">Ghi nhận hình phạt</button><button class="btn secondary" id="penaltyAndExclude">Ghi nhận và loại khỏi danh mục</button></div>
+     <p class="notice">Đây chỉ là tính năng giả tưởng để ghi nhận sự kiện trong ứng dụng. Không có thiên tai thật, không tác động đến quốc gia hay người dân ngoài đời. Lệnh “loại khỏi danh mục” chỉ ẩn tên khỏi danh sách lựa chọn trong website; không xóa quốc gia khỏi bản đồ thực tế.</p>
+    </div>
+    <div class="panel"><h2>Lịch sử Hình Phạt</h2><div id="penaltyTable"></div></div>
+   </div>
+
+   <div id="leaderboard" class="page">
+    <div class="page-head"><div><h2>Bảng xếp hạng thí sinh</h2><p>Xếp hạng tự động theo tổng điểm từ cao xuống thấp.</p></div></div>
+    <div class="panel">
+     <div class="toolbar"><select class="search" id="rankCountry"><option value="">Tất cả quốc gia</option></select><select class="search" id="rankLimit"><option value="10">Top 10</option><option value="25">Top 25</option><option value="50">Top 50</option><option value="all">Tất cả</option></select></div>
+     <div id="leaderboardTable"></div>
+    </div>
+   </div>
+   <div id="reports" class="page">
+    <div class="page-head"><div><h2>Báo cáo & thống kê nâng cao</h2><p>Tổng hợp điểm, xếp loại và phân bố kết quả hiện có.</p></div></div>
+    <div class="stats">
+     <div class="stat"><small>Điểm cao nhất</small><strong id="reportMax">0</strong></div>
+     <div class="stat"><small>Điểm thấp nhất</small><strong id="reportMin">0</strong></div>
+     <div class="stat"><small>Số thí sinh tốt</small><strong id="reportGood">0</strong></div>
+     <div class="stat"><small>Số quốc gia có thí sinh</small><strong id="reportCountries">0</strong></div>
+    </div>
+    <div class="panel"><h2>Phân loại kết quả</h2><div id="gradeSummary"></div></div>
+    <div class="panel"><h2>In báo cáo</h2><p class="muted">In trang báo cáo hoặc chọn lưu thành PDF trong hộp thoại in của trình duyệt.</p><button class="btn primary" onclick="window.print()">In / Lưu PDF</button></div>
+   </div>
+
+   <div id="judges" class="page">
+    <div class="page-head">
+     <div><h2>Những người chấm thi Hội Long Hoa</h2><p>Danh sách người chấm thi và chức vụ được cung cấp.</p></div>
+     <span class="country-count">06 người</span>
+    </div>
+    <div class="panel">
+     <div class="toolbar"><input class="search" id="judgeSearch" placeholder="Tìm theo tên hoặc chức vụ..."></div>
+     <div id="judgesList" class="judge-grid"></div>
+    </div>
+    <p class="notice">.</p>
+   </div>
+   <div id="royalSpeech" class="page">
+    <div class="page-head">
+     <div><h2>📜 Lời Nói Vàng Ngọc Của Ngọc Đế</h2><p>Lời nhắn gửi về việc tu dưỡng, làm việc thiện, Công đức và Phước đức.</p></div>
+    </div>
+    <article class="panel" style="line-height:1.9;font-size:15px">
+     <h2 style="color:var(--gold2);margin-bottom:14px">Lời Nói Vàng Ngọc Của Ngọc Đế</h2>
+     <p>Đây là thời kỳ cuối cùng của con người.</p>
+     <p>Trong thời kỳ này sẽ có tà ma, yêu quái, quỷ tụ về một chỗ để phá chúng ta, khiến chúng ta đi sai đường, lạc lối.</p>
+     <p>Và trong thời kỳ này chính là cơ hội cuối cùng của chúng ta để có thể được là các ông này, ông nọ..., được trở về với cha mẹ. Nên chúng ta phải làm từ thiện để có được Công đức và Phước đức.</p>
+     <p>Ngày xưa kia, phải trải qua 1 tỷ ức năm mới có cơ hội tu thành Phật, Tiên, Thánh, đắc quả; tức là chết rồi đầu thai lên xuống cả ngàn lần, cả trăm ngàn lần.</p>
+     <p>Nhưng hiện tại, chỉ một lần là chúng ta có được cơ hội thành Phật, Tiên, Thánh.</p>
+     <p>Nếu chúng ta không biết làm nhiều việc thiện mà làm nhiều việc ác thì sẽ không thể được dự Hội Long Hoa, sẽ đọa vào ba đường ác và hàng tỷ kiếp chúng ta mới có cơ hội tái sinh làm người. Được thân người rất khó, nên hãy cố gắng.</p>
+     <p>Thời này, nhân quả trả rất nhanh. Hôm nay tạo quả gì thì ngày mai ăn quả đó.</p>
+    </article>
+   </div>
+   <div id="appointments" class="page">
+    <div class="page-head">
+     <div><h2>Phong Chức và phép</h2><p>Xét điều kiện Công đức, Phước đức; ghi nhận chức vị, phép được công nhận và cõi được phân về.</p></div>
+     <span class="country-count" id="appointmentEligibleCount">0 đủ điều kiện</span>
+    </div>
+    <div class="panel">
+     <h2>01. Điều kiện xét phong chức</h2>
+     <p class="muted">Ngưỡng Công đức và Phước đức do quản trị viên thiết lập theo sự thống nhất của 6 người chấm thi. Thí sinh phải đạt đồng thời cả hai ngưỡng.</p>
+     <div class="form-grid">
+      <div class="field"><label>Công đức tối thiểu</label><input id="minMerit" type="number" min="0" step="any" value="0"></div>
+      <div class="field"><label>Phước đức tối thiểu</label><input id="minBlessing" type="number" min="0" step="any" value="0"></div>
+     </div>
+     <button type="button" class="btn secondary" id="saveAppointmentRules">Lưu điều kiện xét</button>
+     <p class="notice">Mặc định ngưỡng là 0 vì chưa có mức điểm cụ thể được cung cấp. Hãy nhập ngưỡng trước khi xét phong chức.</p>
+    </div>
+    <div class="panel">
+     <h2>02. Lập quyết định phong chức và phép</h2>
+     <form id="appointmentForm">
+      <div class="form-grid">
+       <div class="field span2"><label>Thí sinh đủ điều kiện *</label><select id="appointmentCandidate" required><option value="">Chọn thí sinh</option></select></div>
+       <div class="field"><label>Người chấm thi công nhận *</label><select id="appointmentJudge" required><option value="">Chọn người chấm thi</option></select></div>
+       <div class="field"><label>Cõi được công nhận *</label><select id="appointmentRealm" required>
+        <option value="">Chọn một trong Tám Cõi</option>
+        <option>Phật</option><option>Tiên</option><option>Thánh</option><option>Âm Phủ</option><option>Ngạ Quỷ</option><option>Súc Sanh</option><option>Cõi Người</option><option>Cõi A Tu La</option>
+       </select></div>
+       <div class="field"><label>Chức vị được phong *</label><input id="appointmentTitle" required placeholder="Nhập chức vị được phong"></div>
+       <div class="field"><label>Phép được công nhận</label><input id="appointmentPower" placeholder="Nhập phép hoặc quyền năng được công nhận"></div>
+       <div class="field span2"><label>Ghi chú / quyết định của 6 người chấm thi</label><textarea id="appointmentNote" rows="3" placeholder="Ghi nội dung thống nhất, thứ tự xét duyệt hoặc điều kiện kèm theo"></textarea></div>
+      </div>
+      <div class="toolbar"><button type="submit" class="btn primary">Lưu quyết định phong chức</button><button type="button" class="btn secondary" id="resetAppointment">Làm mới</button></div>
+     </form>
+    </div>
+    <div class="panel">
+     <h2>03. Danh sách thí sinh đủ điều kiện</h2>
+     <div id="appointmentEligibleList"></div>
+    </div>
+    <div class="panel">
+     <h2>04. Hồ sơ đã phong chức và công nhận cõi</h2>
+     <div id="appointmentTable"></div>
+    </div>
+   </div>
+   <div id="backup" class="page">
+    <div class="page-head"><div><h2>Sao lưu & phục hồi dữ liệu</h2><p>Tải bản sao lưu hoặc nhập lại dữ liệu trên thiết bị này.</p></div></div>
+    <div class="panel">
+     <h2>Sao lưu toàn bộ dữ liệu</h2><p class="muted">Bao gồm phiếu chấm, quốc gia bị loại và Lịch sử Hình Phạt.</p>
+     <button class="btn primary" id="backupDownload">Tải bản sao lưu JSON</button>
+    </div>
+    <div class="panel">
+     <h2>Phục hồi từ bản sao lưu</h2>
+     <div class="field"><label>Chọn tệp JSON đã sao lưu</label><input id="backupFile" type="file" accept=".json,application/json"></div>
+     <button class="btn secondary" id="backupRestore">Phục hồi dữ liệu</button>
+     <p class="notice">Phục hồi sẽ thay thế dữ liệu hiện tại. Hãy tải bản sao lưu trước khi thực hiện.</p>
+    </div>
+    <div class="panel">
+     <h2>Quản lý dữ liệu</h2>
+     <button class="btn danger" id="clearAllData">Xóa toàn bộ dữ liệu trên thiết bị</button>
+     <p class="notice">Không thể hoàn tác thao tác xóa. Nên sao lưu trước.</p>
+    </div>
+   </div>
+  </section>
+ </div>
+ <div class="footer">HỘI LONG HOA • Hệ thống chấm thi và quản lý kết quả</div>
+</main>
+<script>
+const ACCESS_KEYS=['KhangPanh68','Phamvanminh123','phuonganhhonganh0607'];
+const countryNames=`Afghanistan|Albania|Algeria|Andorra|Angola|Antigua và Barbuda|Argentina|Armenia|Úc|Áo|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Bỉ|Belize|Benin|Bhutan|Bolivia|Bosnia và Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Campuchia|Cameroon|Canada|Cộng hòa Trung Phi|Chad|Chile|Trung Quốc|Colombia|Comoros|Cộng hòa Congo|Costa Rica|Bờ Biển Ngà|Croatia|Cuba|Síp|Cộng hòa Séc|Đan Mạch|Djibouti|Dominica|Cộng hòa Dominica|Ecuador|Ai Cập|El Salvador|Guinea Xích Đạo|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Phần Lan|Pháp|Gabon|Gambia|Georgia|Đức|Ghana|Hy Lạp|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|Ấn Độ|Indonesia|Iran|Iraq|Ireland|Israel|Ý|Jamaica|Nhật Bản|Jordan|Kazakhstan|Kenya|Kiribati|Triều Tiên|Hàn Quốc|Kosovo|Kuwait|Kyrgyzstan|Lào|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Litva|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Quần đảo Marshall|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mông Cổ|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Hà Lan|New Zealand|Nicaragua|Niger|Nigeria|Bắc Macedonia|Na Uy|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Ba Lan|Bồ Đào Nha|Qatar|Romania|Nga|Rwanda|Saint Kitts và Nevis|Saint Lucia|Saint Vincent và Grenadines|Samoa|San Marino|São Tomé và Príncipe|Ả Rập Xê Út|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Quần đảo Solomon|Somalia|Nam Phi|Nam Sudan|Tây Ban Nha|Sri Lanka|Sudan|Suriname|Thụy Điển|Thụy Sĩ|Syria|Đài Loan|Tajikistan|Tanzania|Thái Lan|Đông Timor|Togo|Tonga|Trinidad và Tobago|Tunisia|Thổ Nhĩ Kỳ|Turkmenistan|Tuvalu|Uganda|Ukraine|Các Tiểu vương quốc Ả Rập Thống nhất|Vương quốc Anh|Hoa Kỳ|Uruguay|Uzbekistan|Vanuatu|Vatican|Venezuela|Việt Nam|Yemen|Zambia|Zimbabwe|Åland|American Samoa|Anguilla|Aruba|Bermuda|Bonaire, Sint Eustatius và Saba|Quần đảo Virgin thuộc Anh|Quần đảo Cayman|Quần đảo Cook|Curaçao|Quần đảo Falkland|Quần đảo Faroe|Polynesia thuộc Pháp|Gibraltar|Greenland|Guadeloupe|Guam|Guernsey|Hong Kong|Đảo Man|Jersey|Macau|Martinique|Mayotte|Montserrat|New Caledonia|Niue|Đảo Norfolk|Quần đảo Bắc Mariana|Puerto Rico|Réunion|Saint Barthélemy|Saint Helena|Saint Martin|Saint Pierre và Miquelon|Sint Maarten|Tokelau|Quần đảo Turks và Caicos|Quần đảo Virgin thuộc Mỹ|Wallis và Futuna|Western Sahara|Christmas Island|Cocos (Keeling) Islands|Antarctica|Bouvet Island|British Indian Ocean Territory|French Guiana|French Southern Territories|Heard Island and McDonald Islands|Pitcairn Islands|South Georgia and the South Sandwich Islands|United States Minor Outlying Islands|Svalbard and Jan Mayen|Macao SAR|Taiwan Region|Kosovo Region|Somaliland|Abkhazia|South Ossetia|Northern Cyprus|Transnistria|Cook Islands|Faroe Islands|Gaza Strip|West Bank|Aland Islands|Caribbean Netherlands|Saint Martin (French part)|Saint Martin (Dutch part)|Guernsey Islands|Jersey Islands|Isle of Man|Canary Islands|Madeira|Azores|Ceuta|Melilla|Mount Athos|Hong Kong SAR|British Antarctic Territory|Clipperton Island|Wake Island|Midway Atoll|Navassa Island|Johnston Atoll|Kingman Reef|Palmyra Atoll|Bajo Nuevo Bank|Serranilla Bank|Paracel Islands|Spratly Islands|Aksai Chin|Dhekelia|Akrotiri|Cocos Islands|Norfolk Island|Christmas Island|Réunion Island|Saint Helena, Ascension and Tristan da Cunha|Curaçao Island|Aruba Island|Bermuda Islands|Greenland Territory|French Polynesia Territory|New Caledonia Territory|Guadeloupe Territory|Martinique Territory|Guam Territory|Puerto Rico Territory|American Samoa Territory|Northern Mariana Islands Territory|US Virgin Islands Territory|British Virgin Islands Territory|Cayman Islands Territory|Turks and Caicos Territory|Falkland Islands Territory|Gibraltar Territory|Western Sahara Territory|Tokelau Territory|Niue Territory|Wallis and Futuna Territory|Saint Pierre and Miquelon Territory|Montserrat Territory|Anguilla Territory|Bonaire Territory|Saba Territory|Sint Eustatius Territory|South Georgia Territory|Pitcairn Territory|Norwegian Antarctic Territory|Australian Antarctic Territory|Ross Dependency|Peter I Island|Queen Maud Land|French Southern Lands|Coral Sea Islands|Ashmore and Cartier Islands|Australian Indian Ocean Territories|Danish Realm|Kingdom of the Netherlands|Crown Dependencies|Overseas France|Overseas Territories|Special Administrative Region|Disputed Territory|International Zone`.split('|');
+while(countryNames.length<256) countryNames.push('Vùng lãnh thổ khác '+(countryNames.length+1));
+const countries=[...new Set(countryNames)].slice(0,256);
+const $=id=>document.getElementById(id);
+let records=JSON.parse(localStorage.getItem('hlh_records')||'[]');
+let excludedCountries=JSON.parse(localStorage.getItem('hlh_excluded_countries')||'[]');
+let penaltyRecords=JSON.parse(localStorage.getItem('hlh_penalty_records')||'[]');
+let appointmentRecords=JSON.parse(localStorage.getItem('hlh_appointments')||'[]');
+let appointmentRules=JSON.parse(localStorage.getItem('hlh_appointment_rules')||'{"minMerit":0,"minBlessing":0}');
+
+function fillCountries(){let active=countries.filter(c=>!excludedCountries.some(x=>x.name===c));$('country').innerHTML=active.map(c=>`<option>${esc(c)}</option>`).join('');$('filterCountry').innerHTML='<option value="">Tất cả quốc gia</option>'+countries.map(c=>`<option>${esc(c)}</option>`).join('');$('excludeCountry').innerHTML=active.map(c=>`<option>${esc(c)}</option>`).join('');$('penaltyCountry').innerHTML=active.map(c=>`<option>${esc(c)}</option>`).join('');renderCountries();if(typeof renderExcluded==='function')renderExcluded();if(typeof renderPenalties==='function')renderPenalties();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function save(){localStorage.setItem('hlh_records',JSON.stringify(records));renderAll();if(typeof updateExtraViews==='function')updateExtraViews();}
+function go(page){
+ const target=document.getElementById(page);
+ if(!target || !target.classList.contains('page')) return;
+ document.querySelectorAll('.content > .page').forEach(p=>p.classList.toggle('active',p===target));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='leaderboard'||page==='reports')updateExtraViews();
+ if(page==='judges')renderJudges();
+ if(page==='appointments')renderAppointments();
+}
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function login(){if(ACCESS_KEYS.includes($('accessKey').value)){$('loginScreen').classList.add('hidden');$('mainApp').classList.remove('hidden');$('loginError').textContent='';renderAll();}else{$('loginError').textContent='Key không chính xác. Vui lòng thử lại.';}}
+$('loginBtn').onclick=login;$('accessKey').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+$('logoutBtn').onclick=()=>{$('mainApp').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('accessKey').value='';};
+function calc(){let sum=['knowledge','practice','attitude','discipline','merit','blessing'].reduce((a,id)=>a+Math.max(0,Number($(id).value)||0),0);$('totalScore').textContent=Number.isInteger(sum)?sum+' điểm':sum.toFixed(2)+' điểm';return sum;}
+document.querySelectorAll('.score').forEach(i=>i.addEventListener('input',()=>{if(i.value!=='' && Number(i.value)<0)i.value=0;if(i.max!=='' && Number(i.value)>Number(i.max))i.value=i.max;calc();}));
+$('scoreForm').addEventListener('submit',e=>{e.preventDefault();let total=calc();let id=$('editId').value||String(Date.now());let item={id,name:$('fullName').value.trim(),hamlet:$('hamlet').value.trim(),commune:$('commune').value.trim(),province:$('province').value.trim(),country:$('country').value,knowledge:+$('knowledge').value,practice:+$('practice').value,attitude:+$('attitude').value,discipline:+$('discipline').value,merit:+$('merit').value,blessing:+$('blessing').value,total,notes:$('notes').value.trim(),updated:new Date().toLocaleString('vi-VN')};if(!item.name)return;let idx=records.findIndex(r=>r.id===id);if(idx>=0)records[idx]=item;else records.unshift(item);save();$('scoreForm').reset();$('editId').value='';calc();go('results');});
+$('resetBtn').onclick=()=>{$('scoreForm').reset();$('editId').value='';calc();};
+function editRecord(id){let r=records.find(x=>x.id===id);if(!r)return;go('entry');$('editId').value=r.id;$('fullName').value=r.name;$('hamlet').value=r.hamlet;$('commune').value=r.commune;$('province').value=r.province;$('country').value=r.country;['knowledge','practice','attitude','discipline','merit','blessing'].forEach(k=>$(k).value=r[k]??0);$('notes').value=r.notes;calc();window.scrollTo({top:0,behavior:'smooth'});}
+function deleteRecord(id){if(confirm('Bạn có chắc muốn xóa phiếu chấm này?')){records=records.filter(r=>r.id!==id);save();}}
+function table(items){if(!items.length)return '<div class="empty">Chưa có dữ liệu chấm thi.</div>';return `<div class="table-wrap"><table><thead><tr><th>Thí sinh</th><th>Địa chỉ</th><th>Quốc gia</th><th>Tổng điểm</th><th>Xếp loại</th><th>Thao tác</th></tr></thead><tbody>${items.map(r=>`<tr><td><b>${esc(r.name)}</b><br><span class="muted">${esc(r.updated||'')}</span></td><td>${esc([r.hamlet,r.commune,r.province].filter(Boolean).join(', ')||'—')}</td><td>${esc(r.country)}</td><td><b style="color:var(--gold2)">${r.total} điểm</b></td><td><span class="pill">${r.total>=96?'Tốt':r.total>=60?'Đạt':'Cần cố gắng'}</span></td><td><button class="btn secondary" onclick="editRecord('${r.id}')">Sửa</button> <button class="btn danger" onclick="deleteRecord('${r.id}')">Xóa</button></td></tr>`).join('')}</tbody></table></div>`;}
+function renderAll(){let avg=records.length?records.reduce((a,r)=>a+r.total,0)/records.length:0;$('statTotal').textContent=records.length;$('statAvg').textContent=avg.toFixed(1);$('statPass').textContent=records.filter(r=>r.total>=50).length;$('recentTable').innerHTML=table(records.slice(0,5));renderResults();}
+function renderResults(){let q=($('searchInput').value||'').toLowerCase(),c=$('filterCountry').value;let list=records.filter(r=>(!c||r.country===c)&&[r.name,r.hamlet,r.commune,r.province].join(' ').toLowerCase().includes(q));$('resultsTable').innerHTML=table(list);}
+$('searchInput').addEventListener('input',renderResults);$('filterCountry').addEventListener('change',renderResults);
+function renderCountries(){let q=($('countrySearch')?.value||'').toLowerCase();let list=countries.filter(c=>!excludedCountries.some(x=>x.name===c)&&c.toLowerCase().includes(q));$('countryList').innerHTML=`<div class="country-count">${list.length} quốc gia còn hiển thị / 256 mục ban đầu</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:12px">${list.map(c=>`<div style="padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#0a1931;font-size:13px"><span class="muted">${countries.indexOf(c)+1}.</span> ${esc(c)}</div>`).join('')}</div>`;}
+$('countrySearch').addEventListener('input',renderCountries);
+
+function renderExcluded(){
+ const target=$('excludedTable');
+ if(!target)return;
+ if(!excludedCountries.length){target.innerHTML='<div class="empty">Chưa có quốc gia nào bị loại bỏ.</div>';}
+ else{target.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Quốc gia</th><th>Lý do</th><th>Ghi chú</th><th>Ngày cập nhật</th><th>Thao tác</th></tr></thead><tbody>${excludedCountries.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.reason)}</td><td>${esc(x.note||'—')}</td><td>${esc(x.date)}</td><td><button class="btn secondary" onclick="restoreCountry(${i})">Khôi phục</button></td></tr>`).join('')}</tbody></table></div>`;}
+ const active=countries.filter(c=>!excludedCountries.some(x=>x.name===c));
+ $('excludeCountry').innerHTML=active.map(c=>`<option>${esc(c)}</option>`).join('');
+ $('excludeCountry').disabled=active.length===0;
+ $('addExclude').disabled=active.length===0;
+}
+function persistExcluded(){localStorage.setItem('hlh_excluded_countries',JSON.stringify(excludedCountries));fillCountries();}
+function restoreCountry(index){if(!excludedCountries[index])return;excludedCountries.splice(index,1);persistExcluded();}
+$('addExclude').onclick=()=>{
+ const name=$('excludeCountry').value;
+ if(!name)return;
+ if(excludedCountries.some(x=>x.name===name)){alert('Quốc gia này đã được loại bỏ.');return;}
+ excludedCountries.push({name,reason:$('excludeReason').value,note:$('excludeNote').value.trim(),date:new Date().toLocaleString('vi-VN')});
+ $('excludeNote').value='';
+ persistExcluded();
+};
+
+
+function renderPenalties(){
+ const target=$('penaltyTable'); if(!target)return;
+ if(!penaltyRecords.length){target.innerHTML='<div class="empty">Chưa có Hình Phạt nào được ghi nhận.</div>';return;}
+ target.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Quốc gia</th><th>Hình phạt</th><th>Lý do</th><th>Mức cảnh báo</th><th>Thời gian</th><th>Thao tác</th></tr></thead><tbody>${penaltyRecords.map((r,i)=>`<tr><td><b>${esc(r.country)}</b></td><td>${esc(r.type)}</td><td>${esc(r.reason)}</td><td>${esc(r.level)}</td><td>${esc(r.date)}</td><td><button class="btn danger" onclick="deletePenalty(${i})">Xóa ghi nhận</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function savePenalty(alsoExclude){
+ const country=$('penaltyCountry').value; if(!country){alert('Vui lòng chọn quốc gia.');return;}
+ const record={country,type:$('penaltyType').value,reason:$('penaltyReason').value,level:$('penaltyLevel').value,note:$('penaltyNote').value.trim(),date:new Date().toLocaleString('vi-VN')};
+ penaltyRecords.unshift(record);localStorage.setItem('hlh_penalty_records',JSON.stringify(penaltyRecords));
+ if(alsoExclude && !excludedCountries.some(x=>x.name===country)){
+  excludedCountries.push({name:country,reason:record.reason,note:'Loại khỏi danh mục theo ghi nhận Hình Phạt: '+record.type,date:record.date});
+  localStorage.setItem('hlh_excluded_countries',JSON.stringify(excludedCountries));
+ }
+ $('penaltyNote').value='';fillCountries();renderPenalties();
+}
+function deletePenalty(index){if(!confirm('Xóa ghi nhận mô phỏng này?'))return;penaltyRecords.splice(index,1);localStorage.setItem('hlh_penalty_records',JSON.stringify(penaltyRecords));renderPenalties();}
+$('addPenalty').onclick=()=>savePenalty(false);
+$('penaltyAndExclude').onclick=()=>savePenalty(true);
+
+$('exportBtn').onclick=()=>{if(!records.length){alert('Chưa có dữ liệu để xuất.');return;}let cols=['name','hamlet','commune','province','country','knowledge','practice','attitude','discipline','merit','blessing','total','notes','updated'];let csv='\ufeff'+[cols.join(','),...records.map(r=>cols.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='ket-qua-cham-thi-hoi-long-hoa.csv';a.click();URL.revokeObjectURL(a.href);};
+
+
+const judgeMembers=[
+ {number:1,name:'Nguyễn Duy Khang',role:'Ngọc Đế – Quản Lý Năm Cõi: Phật, Tiên, Thánh, Âm Phủ, Cõi Người'},
+ {number:2,name:'Phạm Đặng Phương Anh',role:'Vương Mẫu Nương Nương'},
+ {number:3,name:'Phạm Đặng Hồng Anh',role:'Vương Mẫu Nương Nương'},
+ {number:4,name:'Phạm Văn Minh',role:'Phật Thích Ca – Giáo Chủ Cõi Tây Phương Cực Lạc Tịnh Độ Lưu Ly'},
+ {number:5,name:'Nguyễn Thị Hường',role:'Tây Vương Mẫu'},
+ {number:6,name:'Đặng Thị Hồng Lạc',role:'Tây Vương Mẫu'}
+];
+function renderJudges(){
+ const target=$('judgesList');if(!target)return;
+ const q=($('judgeSearch')?.value||'').trim().toLocaleLowerCase('vi');
+ const list=judgeMembers.filter(j=>(j.name+' '+j.role).toLocaleLowerCase('vi').includes(q));
+ target.innerHTML=list.length?list.map(j=>`<article class="judge-card"><div class="judge-number">NGƯỜI CHẤM THI SỐ ${j.number}</div><div class="judge-name">${esc(j.name)}</div><div class="judge-role"><b>Chức vụ:</b> ${esc(j.role)}</div></article>`).join(''):'<div class="empty">Không tìm thấy người chấm thi.</div>';
+}
+$('judgeSearch')?.addEventListener('input',renderJudges);
+
+function renderLeaderboard(){
+ const target=$('leaderboardTable'); if(!target)return;
+ const country=$('rankCountry')?.value||'',limit=$('rankLimit')?.value||'10';
+ const list=records.filter(r=>!country||r.country===country).slice().sort((a,b)=>Number(b.total)-Number(a.total));
+ const shown=limit==='all'?list:list.slice(0,Number(limit));
+ if(!shown.length){target.innerHTML='<div class="empty">Chưa có dữ liệu để xếp hạng.</div>';return;}
+ target.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Hạng</th><th>Thí sinh</th><th>Địa chỉ</th><th>Quốc gia</th><th>Tổng điểm</th><th>Xếp loại</th></tr></thead><tbody>${shown.map((r,i)=>`<tr><td><b>${i+1}</b></td><td>${esc(r.name)}</td><td>${esc([r.hamlet,r.commune,r.province].filter(Boolean).join(', ')||'—')}</td><td>${esc(r.country)}</td><td><b style="color:var(--gold)">${Number(r.total)||0}</b></td><td>${r.total>=80?'Tốt':r.total>=50?'Đạt':'Cần cố gắng'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderReports(){
+ if(!$('reportMax'))return;
+ const vals=records.map(r=>Number(r.total)||0);
+ $('reportMax').textContent=vals.length?Math.max(...vals):0;
+ $('reportMin').textContent=vals.length?Math.min(...vals):0;
+ $('reportGood').textContent=records.filter(r=>r.total>=80).length;
+ $('reportCountries').textContent=new Set(records.map(r=>r.country).filter(Boolean)).size;
+ const groups=[['Tốt',r=>r.total>=80],['Đạt',r=>r.total>=50&&r.total<80],['Cần cố gắng',r=>r.total<50]];
+ $('gradeSummary').innerHTML=groups.map(([name,fn])=>{let n=records.filter(fn).length;let pct=records.length?Math.round(n/records.length*100):0;return `<div style="margin:13px 0"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>${name}</b><span>${n} (${pct}%)</span></div><div style="height:10px;background:#263b5d;border-radius:9px;overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#d69b35,#ffe5a0);border-radius:9px"></div></div></div>`;}).join('')||'<div class="empty">Chưa có dữ liệu.</div>';
+}
+function updateExtraViews(){
+ const rank=$('rankCountry');if(rank){const val=rank.value;rank.innerHTML='<option value="">Tất cả quốc gia</option>'+countries.map(c=>`<option>${esc(c)}</option>`).join('');rank.value=val;}
+ renderLeaderboard();renderReports();
+}
+$('rankCountry')?.addEventListener('change',renderLeaderboard);
+$('rankLimit')?.addEventListener('change',renderLeaderboard);
+$('backupDownload')?.addEventListener('click',()=>{
+ const data={app:'HoiLongHoa',version:3,createdAt:new Date().toISOString(),records,excludedCountries,penaltyRecords,appointmentRecords,appointmentRules};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sao-luu-hoi-long-hoa.json';a.click();URL.revokeObjectURL(a.href);
+});
+$('backupRestore')?.addEventListener('click',async()=>{
+ const file=$('backupFile').files[0];if(!file){alert('Vui lòng chọn tệp JSON.');return;}
+ try{const data=JSON.parse(await file.text());if(!data||!Array.isArray(data.records)||!Array.isArray(data.excludedCountries)||!Array.isArray(data.penaltyRecords))throw new Error('invalid');
+  if(!confirm('Dữ liệu hiện tại sẽ được thay thế. Bạn có muốn tiếp tục?'))return;
+  records=data.records;excludedCountries=data.excludedCountries;penaltyRecords=data.penaltyRecords;appointmentRecords=Array.isArray(data.appointmentRecords)?data.appointmentRecords:[];appointmentRules=data.appointmentRules||{minMerit:0,minBlessing:0};
+  localStorage.setItem('hlh_records',JSON.stringify(records));localStorage.setItem('hlh_excluded_countries',JSON.stringify(excludedCountries));localStorage.setItem('hlh_penalty_records',JSON.stringify(penaltyRecords));localStorage.setItem('hlh_appointments',JSON.stringify(appointmentRecords));localStorage.setItem('hlh_appointment_rules',JSON.stringify(appointmentRules));
+  fillCountries();renderAll();renderPenalties();renderAppointments();updateExtraViews();alert('Đã phục hồi dữ liệu.');
+ }catch(e){alert('Tệp sao lưu không hợp lệ hoặc bị lỗi.');}
+});
+$('clearAllData')?.addEventListener('click',()=>{
+ if(!confirm('CẢNH BÁO: Xóa toàn bộ phiếu chấm, danh sách loại bỏ và lịch sử mô phỏng trên thiết bị?'))return;
+ records=[];excludedCountries=[];penaltyRecords=[];appointmentRecords=[];appointmentRules={minMerit:0,minBlessing:0};
+ ['hlh_records','hlh_excluded_countries','hlh_penalty_records','hlh_appointments','hlh_appointment_rules'].forEach(k=>localStorage.removeItem(k));
+ fillCountries();renderAll();renderPenalties();renderAppointments();updateExtraViews();alert('Đã xóa dữ liệu trên thiết bị.');
+});
+
+
+function eligibleForAppointment(r){
+ const minM=Math.max(0,Number(appointmentRules.minMerit)||0);
+ const minB=Math.max(0,Number(appointmentRules.minBlessing)||0);
+ return Number(r.merit||0)>=minM && Number(r.blessing||0)>=minB;
+}
+function renderAppointments(){
+ const minM=$('minMerit'),minB=$('minBlessing');
+ if(minM)minM.value=appointmentRules.minMerit??0;
+ if(minB)minB.value=appointmentRules.minBlessing??0;
+ const eligible=records.filter(eligibleForAppointment);
+ $('appointmentEligibleCount').textContent=eligible.length+' đủ điều kiện';
+ const candidate=$('appointmentCandidate'),selected=candidate.value;
+ candidate.innerHTML='<option value="">Chọn thí sinh</option>'+eligible.map(r=>`<option value="${esc(r.id)}">${esc(r.name)} — Công đức ${Number(r.merit)||0}, Phước đức ${Number(r.blessing)||0}</option>`).join('');
+ if(eligible.some(r=>String(r.id)===selected))candidate.value=selected;
+ $('appointmentJudge').innerHTML='<option value="">Chọn người chấm thi</option>'+judgeMembers.slice().sort((a,b)=>a.number-b.number).map(j=>`<option value="${j.number}">Thứ tự ${j.number}: ${esc(j.name)} — ${esc(j.role)}</option>`).join('');
+ const list=$('appointmentEligibleList');
+ list.innerHTML=eligible.length?`<div class="table-wrap"><table><thead><tr><th>Thí sinh</th><th>Quốc gia</th><th>Công đức</th><th>Phước đức</th><th>Tổng điểm</th></tr></thead><tbody>${eligible.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.country||'—')}</td><td>${Number(r.merit)||0}</td><td>${Number(r.blessing)||0}</td><td>${Number(r.total)||0}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có thí sinh đạt đồng thời ngưỡng Công đức và Phước đức. Hãy kiểm tra điều kiện xét hoặc phiếu chấm.</div>';
+ const target=$('appointmentTable');
+ target.innerHTML=appointmentRecords.length?`<div class="table-wrap"><table><thead><tr><th>Thí sinh</th><th>Chức vị</th><th>Phép được công nhận</th><th>Cõi</th><th>Người công nhận</th><th>Ngày ghi nhận</th><th>Thao tác</th></tr></thead><tbody>${appointmentRecords.map((a,i)=>`<tr><td><b>${esc(a.candidateName)}</b></td><td>${esc(a.title)}</td><td>${esc(a.power||'—')}</td><td>${esc(a.realm)}</td><td>${esc(a.judgeName)}</td><td>${esc(a.date)}</td><td><button type="button" class="btn danger" onclick="deleteAppointment(${i})">Xóa</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Chưa có hồ sơ phong chức nào.</div>';
+}
+$('saveAppointmentRules').addEventListener('click',()=>{
+ const minMerit=Math.max(0,Number($('minMerit').value)||0);
+ const minBlessing=Math.max(0,Number($('minBlessing').value)||0);
+ appointmentRules={minMerit,minBlessing};
+ localStorage.setItem('hlh_appointment_rules',JSON.stringify(appointmentRules));
+ renderAppointments();
+ alert('Đã lưu điều kiện xét phong chức.');
+});
+$('appointmentForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const record=records.find(r=>String(r.id)===$('appointmentCandidate').value);
+ if(!record){alert('Vui lòng chọn thí sinh đủ điều kiện.');return;}
+ if(!eligibleForAppointment(record)){alert('Thí sinh chưa đạt đồng thời ngưỡng Công đức và Phước đức.');renderAppointments();return;}
+ const judge=judgeMembers.find(j=>String(j.number)===$('appointmentJudge').value);
+ if(!judge){alert('Vui lòng chọn người chấm thi công nhận.');return;}
+ const appointment={id:String(Date.now()),recordId:record.id,candidateName:record.name,title:$('appointmentTitle').value.trim(),power:$('appointmentPower').value.trim(),realm:$('appointmentRealm').value,judgeNumber:judge.number,judgeName:judge.name,note:$('appointmentNote').value.trim(),merit:Number(record.merit)||0,blessing:Number(record.blessing)||0,date:new Date().toLocaleString('vi-VN')};
+ if(!appointment.title||!appointment.realm){alert('Vui lòng nhập chức vị và chọn cõi được công nhận.');return;}
+ const existing=appointmentRecords.findIndex(a=>String(a.recordId)===String(record.id));
+ if(existing>=0){
+  if(!confirm('Thí sinh này đã có quyết định phong chức. Bạn muốn thay thế quyết định cũ?'))return;
+  appointmentRecords[existing]=appointment;
+ }else appointmentRecords.unshift(appointment);
+ localStorage.setItem('hlh_appointments',JSON.stringify(appointmentRecords));
+ $('appointmentForm').reset();
+ renderAppointments();
+ alert('Đã lưu quyết định phong chức và công nhận cõi.');
+});
+$('resetAppointment').addEventListener('click',()=>$('appointmentForm').reset());
+function deleteAppointment(index){
+ if(!confirm('Bạn có chắc muốn xóa hồ sơ phong chức này?'))return;
+ appointmentRecords.splice(index,1);
+ localStorage.setItem('hlh_appointments',JSON.stringify(appointmentRecords));
+ renderAppointments();
+}
+
+fillCountries();calc();renderExcluded();renderPenalties();renderJudges();renderAppointments();
+updateExtraViews();
+</script>
+</body>
+</html>
