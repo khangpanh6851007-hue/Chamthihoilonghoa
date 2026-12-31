@@ -1,42 +1,43 @@
-# Chấm Thi Hội Long Hoa
+# CHẤM THI HỘI LONG HOA
 
-Website tĩnh một trang dùng HTML, CSS và JavaScript để quản lý và chấm thi Hội Long Hoa.
+Website tĩnh quản lý và chấm thi Hội Long Hoa, chạy trực tiếp trên trình duyệt.
 
-## Tệp chính
+## Tính năng
 
-- `index.html`: giao diện và mã nguồn website.
-- `.github/workflows/deploy.yml`: GitHub Actions tự động triển khai website lên GitHub Pages.
-
-## Các chức năng hiện có
-
-- Đăng nhập bằng mã key.
-- Lập phiếu chấm, tính tổng điểm và quản lý kết quả.
-- Quản lý quốc gia/vùng lãnh thổ.
-- Ghi nhận Hình Phạt.
-- Bảng xếp hạng và báo cáo.
-- Danh sách 6 người chấm thi.
-- Mục Phong Chức và phép: thiết lập ngưỡng Công đức, Phước đức; ghi nhận chức vị, phép và một trong Tám Cõi.
-- Trang Lời Nói Vàng Ngọc Của Ngọc Đế.
+- Đăng nhập bằng mã truy cập được cấu hình trong mã nguồn.
+- Tổng quan, lập phiếu chấm và quản lý kết quả thí sinh.
+- Quản lý quốc gia/vùng lãnh thổ và danh sách loại bỏ.
+- Ghi nhận hình phạt mang tính mô phỏng.
+- Bảng xếp hạng, báo cáo và thống kê.
+- Quản lý người chấm thi và chức vụ.
+- Xét phong chức, công nhận phép và cõi.
 - Sao lưu và phục hồi dữ liệu JSON.
+- Giao diện tương thích màn hình điện thoại và máy tính.
 
-## Chạy website trên máy tính
+## Chạy website
 
-Mở trực tiếp `index.html` bằng trình duyệt hiện đại. Dữ liệu được lưu trong `localStorage` của trình duyệt trên thiết bị đang sử dụng.
+Mở `index.html` bằng trình duyệt hoặc triển khai lên GitHub Pages.
 
-## Đưa website lên GitHub Pages
+## Triển khai bằng GitHub Pages
 
-1. Tạo một repository trên GitHub.
-2. Tải `index.html`, `README.md` và thư mục `.github/workflows/` lên repository.
-3. Đảm bảo workflow nằm đúng đường dẫn `.github/workflows/deploy.yml`.
-4. Vào **Settings → Pages** của repository.
-5. Trong **Build and deployment**, chọn **GitHub Actions** làm nguồn triển khai.
-6. Push các tệp lên nhánh `main` (hoặc chạy workflow thủ công trong tab **Actions**).
-7. Khi workflow hoàn tất, mở URL GitHub Pages hiển thị trong **Settings → Pages**.
+1. Đưa `index.html` và thư mục `.github/workflows/` lên repository GitHub.
+2. Lưu workflow triển khai với đường dẫn `.github/workflows/deploy.yml` (nội dung lấy từ file `deploy.yml` đi kèm).
+3. Vào **Settings → Pages** của repository.
+4. Trong **Build and deployment**, chọn **GitHub Actions**.
+5. Push lên nhánh `main`. Workflow sẽ tự động triển khai website.
+6. Mở URL GitHub Pages được hiển thị trong **Settings → Pages**.
 
-## Lưu ý
+## Lưu ý dữ liệu
 
-- Workflow này triển khai website tĩnh từ thư mục gốc của repository.
-- Không cần build step hoặc framework.
-- Dữ liệu `localStorage` chỉ nằm trên trình duyệt và thiết bị tương ứng; nó không tự đồng bộ giữa người dùng hoặc thiết bị.
-- Mã key đăng nhập hiện được đặt trong mã JavaScript phía trình duyệt. Đây chỉ là lớp khóa giao diện, **không phải cơ chế bảo mật** để bảo vệ dữ liệu nhạy cảm. Không đưa thông tin bí mật hoặc dữ liệu cá nhân nhạy cảm vào website công khai.
-- Các quyết định phong chức, phân cõi và nội dung trong website là dữ liệu do người quản trị nhập; website không thể xác minh các tuyên bố siêu nhiên hoặc kết luận về đời sau.
+Đây là bản mẫu chạy phía trình duyệt. Dữ liệu được lưu bằng `localStorage` trên thiết bị/trình duyệt hiện tại, không tự đồng bộ giữa các thiết bị hoặc người dùng. Hãy thường xuyên tải bản sao lưu JSON trong website. Không dùng dữ liệu mẫu này làm hệ thống xác thực hoặc lưu trữ thông tin nhạy cảm cho môi trường thực tế.
+
+## Cấu trúc tối thiểu
+
+```text
+.
+├── index.html
+├── README.md
+└── .github/
+    └── workflows/
+        └── deploy.yml
+```

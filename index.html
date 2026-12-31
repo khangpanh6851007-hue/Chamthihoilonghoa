@@ -166,7 +166,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(25px,4vw,38px);margin-bottom:8px}h2{f
    <div id="judges" class="page">
     <div class="page-head">
      <div><h2>Những người chấm thi Hội Long Hoa</h2><p>Danh sách người chấm thi và chức vụ được cung cấp.</p></div>
-     <span class="country-count">06 người</span>
+     <span class="country-count">07 người</span>
     </div>
     <div class="panel">
      <div class="toolbar"><input class="search" id="judgeSearch" placeholder="Tìm theo tên hoặc chức vụ..."></div>
@@ -196,7 +196,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(25px,4vw,38px);margin-bottom:8px}h2{f
     </div>
     <div class="panel">
      <h2>01. Điều kiện xét phong chức</h2>
-     <p class="muted">Ngưỡng Công đức và Phước đức do quản trị viên thiết lập theo sự thống nhất của 6 người chấm thi. Thí sinh phải đạt đồng thời cả hai ngưỡng.</p>
+     <p class="muted">Ngưỡng Công đức và Phước đức do quản trị viên thiết lập theo sự thống nhất của 7 người chấm thi. Thí sinh phải đạt đồng thời cả hai ngưỡng.</p>
      <div class="form-grid">
       <div class="field"><label>Công đức tối thiểu</label><input id="minMerit" type="number" min="0" step="any" value="0"></div>
       <div class="field"><label>Phước đức tối thiểu</label><input id="minBlessing" type="number" min="0" step="any" value="0"></div>
@@ -216,7 +216,7 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(25px,4vw,38px);margin-bottom:8px}h2{f
        </select></div>
        <div class="field"><label>Chức vị được phong *</label><input id="appointmentTitle" required placeholder="Nhập chức vị được phong"></div>
        <div class="field"><label>Phép được công nhận</label><input id="appointmentPower" placeholder="Nhập phép hoặc quyền năng được công nhận"></div>
-       <div class="field span2"><label>Ghi chú / quyết định của 6 người chấm thi</label><textarea id="appointmentNote" rows="3" placeholder="Ghi nội dung thống nhất, thứ tự xét duyệt hoặc điều kiện kèm theo"></textarea></div>
+       <div class="field span2"><label>Ghi chú / quyết định của 7 người chấm thi</label><textarea id="appointmentNote" rows="3" placeholder="Ghi nội dung thống nhất, thứ tự xét duyệt hoặc điều kiện kèm theo"></textarea></div>
       </div>
       <div class="toolbar"><button type="submit" class="btn primary">Lưu quyết định phong chức</button><button type="button" class="btn secondary" id="resetAppointment">Làm mới</button></div>
      </form>
@@ -340,10 +340,11 @@ $('exportBtn').onclick=()=>{if(!records.length){alert('Chưa có dữ liệu đ�
 const judgeMembers=[
  {number:1,name:'Nguyễn Duy Khang',role:'Ngọc Đế – Quản Lý Năm Cõi: Phật, Tiên, Thánh, Âm Phủ, Cõi Người'},
  {number:2,name:'Phạm Đặng Phương Anh',role:'Vương Mẫu Nương Nương'},
- {number:3,name:'Phạm Đặng Hồng Anh',role:'Vương Mẫu Nương Nương'},
+ {number:3,name:'Phạm Đặng Hồng Anh',role:'Vương Mẫu Nương Nương Chính Thức'},
  {number:4,name:'Phạm Văn Minh',role:'Phật Thích Ca – Giáo Chủ Cõi Tây Phương Cực Lạc Tịnh Độ Lưu Ly'},
  {number:5,name:'Nguyễn Thị Hường',role:'Tây Vương Mẫu'},
- {number:6,name:'Đặng Thị Hồng Lạc',role:'Tây Vương Mẫu'}
+ {number:6,name:'Đặng Thị Hồng Lạc',role:'Tây Vương Mẫu'},
+ {number:7,name:'Lê Nguyễn Tường Vy',role:'Vương Mẫu Nương Nương'}
 ];
 function renderJudges(){
  const target=$('judgesList');if(!target)return;
